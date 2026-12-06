@@ -43,8 +43,8 @@ resolves the net8.0 asset. `grep -l TargetFramework test/*/*.csproj` lists them.
 
 **Both analyzer harnesses select `ReferenceAssemblies` from the framework the
 test host is running on**, through `Verify.Target`. Do not pin a version there.
-Pinned, all five frameworks compile the identical net8.0 source, so the matrix
-proves one thing five times — and in `Waystone.Monads.Shouldly.Analyzers.Tests`
+Pinned, every framework in the matrix compiles the identical net8.0 source, so the
+matrix proves one thing once per framework — and in `Waystone.Monads.Shouldly.Analyzers.Tests`
 it is worse than useless: that harness hands the compilation the Shouldly
 assembly the *host* has loaded, so a net9.0 host mixes a net8.0 compilation with
 a Shouldly built against `System.Runtime` 9.0.0.0 and fails 44 tests on
