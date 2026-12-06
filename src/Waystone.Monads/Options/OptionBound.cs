@@ -7,7 +7,7 @@ using Results;
 using System.Diagnostics;
 #endif
 
-public abstract partial record Option<T> where T : notnull
+public closed partial record Option<T> where T : notnull
 {
     /// <summary>
     /// An <see cref="Option{T}" /> with a value bound to it, ready to be handed

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 using System.Diagnostics;
 #endif
 
-public abstract partial record Result<TOk, TErr>
+public closed partial record Result<TOk, TErr>
     where TOk : notnull where TErr : notnull
 {
     /// <summary>

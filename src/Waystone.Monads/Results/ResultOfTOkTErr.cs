@@ -18,13 +18,11 @@ using System.Diagnostics;
 #if !DEBUG
 [DebuggerStepThrough]
 #endif
-public abstract partial record Result<TOk, TErr>
+public closed partial record Result<TOk, TErr>
     where TOk : notnull where TErr : notnull
 {
     internal Result()
     { }
-
-    internal abstract void OnlyThisAssemblyMayDerive();
 
     /// <summary>
     /// Checks whether the result is <see cref="Ok{TOk,TErr}" />.

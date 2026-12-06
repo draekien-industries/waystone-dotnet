@@ -124,21 +124,20 @@ the non-generic
 
 ## Gotchas
 
-**An internal constructor does not close a `record` hierarchy.** Records get a
-compiler-synthesized copy constructor, and CS8878 requires it to be `public` or
-`protected` on an unsealed record — `private protected` does not compile.
-`protected` reaches a derived type in another assembly, so an outside record
-derives anyway with `public Evil(Option<T> o) : base(o)`. What actually
-closes both hierarchies is the `internal abstract OnlyThisAssemblyMayDerive` on
-`Option<T>` and `Result<TOk, TErr>`: an outside type cannot override a member it
-cannot see, so it fails CS0534 with no way out. The regression cases live in
-`ClosedHierarchyTests` in the *analyzer* test project, because
-`Waystone.Monads.Tests` has `InternalsVisibleTo` and would compile a derived type
-happily, proving nothing.
+**`closed` is what closes `Option<T>` and `Result<TOk, TErr>`; an internal
+constructor does not.** Records get a compiler-synthesized copy constructor, and
+CS8878 requires it to be `public` or `protected` on an unsealed record, so without
+`closed` an outside record derives with `public Evil(Option<T> o) : base(o)`.
+Every `partial` part of either type says `closed`; a part left `abstract` fails
+CS9384. The compiler marks each constructor of a closed type
+`[CompilerFeatureRequired("ClosedClasses")]`, so a compiler older than C# 15 also
+refuses an outside subclass, with CS8867 and CS9041.
+`ClosedHierarchyTests` in the *analyzer* test project expects those two errors,
+because the analyzer tests compile with Roslyn 5.6, which predates `closed`.
 Adding a public abstract member to either type means adding an override to that
 test's probe record in the same change. The probe implements every public
-abstract member so that exactly one CS0534 — `OnlyThisAssemblyMayDerive` — is
-left; skip it and the test still fails, but for the wrong reason.
+abstract member so that CS8867 and CS9041 are the only errors left; skip it and the
+test fails on a CS0534 instead.
 
 **There is one extension class per monad, and moving members between such classes
 is not stageable.**
