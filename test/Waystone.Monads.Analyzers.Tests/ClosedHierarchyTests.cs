@@ -18,7 +18,7 @@ public class ClosedHierarchyTests
 
             public sealed record {|#0:Maybe|}<T> : Option<T> where T : notnull
             {
-                public Maybe(Option<T> original) : base(original) { }
+                public Maybe(Option<T> original) : {|#1:base|}(original) { }
 
                 public override bool IsSome => false;
                 public override bool IsNone => true;
@@ -90,7 +90,9 @@ public class ClosedHierarchyTests
                 public override ValueTask<Result<T, TErr>> OkOrElseAsync<TErr>(Func<Task<TErr>> errorFactory) => throw new Exception();
             }
             """,
-            DiagnosticResult.CompilerError("CS0534").WithLocation(0));
+            DiagnosticResult.CompilerError("CS0534").WithLocation(0),
+            DiagnosticResult.CompilerError("CS8867").WithLocation(0),
+            DiagnosticResult.CompilerError("CS9041").WithLocation(1));
 
     [Fact]
     public Task AnOutsideAssemblyCannotDeriveFromResult() =>
@@ -105,7 +107,7 @@ public class ClosedHierarchyTests
             public sealed record {|#0:Either|}<TOk, TErr> : Result<TOk, TErr>
                 where TOk : notnull where TErr : notnull
             {
-                public Either(Result<TOk, TErr> original) : base(original) { }
+                public Either(Result<TOk, TErr> original) : {|#1:base|}(original) { }
 
                 public override bool IsOk => false;
                 public override bool IsErr => true;
@@ -172,5 +174,7 @@ public class ClosedHierarchyTests
                 public override Option<TErr> GetErr() => Option.None<TErr>();
             }
             """,
-            DiagnosticResult.CompilerError("CS0534").WithLocation(0));
+            DiagnosticResult.CompilerError("CS0534").WithLocation(0),
+            DiagnosticResult.CompilerError("CS8867").WithLocation(0),
+            DiagnosticResult.CompilerError("CS9041").WithLocation(1));
 }

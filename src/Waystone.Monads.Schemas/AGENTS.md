@@ -57,7 +57,9 @@ internal and abstract, so a type declared outside this assembly cannot satisfy
 the contract and the compiler refuses the subclass — one `CS0534`, pinned by
 `SchemaClosedHierarchyTests`. `Field` and `Field<T>` still need
 `internal abstract void OnlyThisAssemblyMayDerive()`, because they have no other
-internal abstract member to do the job.
+internal abstract member to do the job. `closed` cannot replace it: `Field<T> : Field`
+and `RequiredField<TIn, TOut> : Field<TOut>` each leave a type parameter out of the
+base type, which CS9383 rejects when the base is closed.
 
 **Do not put `Configure` back on `Schema<TIn, TOut>`.** Sealing it to a
 `NotSupportedException` on an internal `SchemaNode<TIn, TOut>` is a Liskov

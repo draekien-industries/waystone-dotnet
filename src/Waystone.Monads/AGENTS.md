@@ -124,21 +124,21 @@ the non-generic
 
 ## Gotchas
 
-**An internal constructor does not close a `record` hierarchy.** Records get a
-compiler-synthesized copy constructor, and CS8878 requires it to be `public` or
-`protected` on an unsealed record — `private protected` does not compile.
-`protected` reaches a derived type in another assembly, so an outside record
-derives anyway with `public Evil(Option<T> o) : base(o)`. What actually
-closes both hierarchies is the `internal abstract OnlyThisAssemblyMayDerive` on
-`Option<T>` and `Result<TOk, TErr>`: an outside type cannot override a member it
-cannot see, so it fails CS0534 with no way out. The regression cases live in
-`ClosedHierarchyTests` in the *analyzer* test project, because
-`Waystone.Monads.Tests` has `InternalsVisibleTo` and would compile a derived type
-happily, proving nothing.
+**`Option<T>` and `Result<TOk, TErr>` are closed twice, and neither half can be
+removed.** `closed` makes a C# 15 `switch` over the cases exhaustive and refuses an
+outside subclass on C# 11 and later (CS9382 on C# 15; CS8867 and CS9041 on C# 11–14,
+through `[CompilerFeatureRequired("ClosedClasses")]`). C# 10 ignores that attribute,
+so an SDK 6 project derives through the record's `protected` copy constructor with
+`public Evil(Option<T> o) : base(o)`. The `internal abstract
+OnlyThisAssemblyMayDerive` refuses the subclass on every compiler with CS0534,
+because an outside type cannot override a member it cannot see. Every `partial` part
+of either type says `closed`; a part left `abstract` fails CS9384.
+`ClosedHierarchyTests` in the *analyzer* test project expects CS0534, CS8867 and
+CS9041, because the analyzer tests compile with Roslyn 5.6, which predates `closed`.
 Adding a public abstract member to either type means adding an override to that
-test's probe record in the same change. The probe implements every public
-abstract member so that exactly one CS0534 — `OnlyThisAssemblyMayDerive` — is
-left; skip it and the test still fails, but for the wrong reason.
+test's probe record in the same change. The probe implements every public abstract
+member so that `OnlyThisAssemblyMayDerive` is the only CS0534 left; skip it and the
+test fails on a second CS0534.
 
 **There is one extension class per monad, and moving members between such classes
 is not stageable.**

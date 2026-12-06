@@ -33,7 +33,7 @@ using System.Diagnostics;
 #if !DEBUG
 [DebuggerStepThrough]
 #endif
-public abstract partial record Option<T> where T : notnull
+public closed partial record Option<T> where T : notnull
 {
     internal Option()
     { }
