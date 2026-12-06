@@ -408,7 +408,12 @@ internal static class Verify
     /// extra runs test something the net8.0 run does not.
     /// </remarks>
     private static ReferenceAssemblies Target =>
-#if NET10_0
+#if NET11_0
+        new(
+            "net11.0",
+            new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
+            System.IO.Path.Combine("ref", "net11.0"));
+#elif NET10_0
         ReferenceAssemblies.Net.Net100;
 #elif NET9_0
         ReferenceAssemblies.Net.Net90;

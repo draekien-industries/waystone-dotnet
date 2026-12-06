@@ -3,6 +3,7 @@
     <!-- xunit.v3 fails the build outright unless the test project is an executable. -->
     <PropertyGroup>
         <OutputType>Exe</OutputType>
+        <EnableHotReloadInRuntimeConfigDevFile>false</EnableHotReloadInRuntimeConfigDevFile>
     </PropertyGroup>
 
     <ItemGroup>
