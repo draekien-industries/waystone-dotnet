@@ -375,4 +375,7 @@ public sealed record Ok<TOk, TErr> : Result<TOk, TErr>
 
     /// <inheritdoc />
     public override Option<TErr> GetErr() => Option.None<TErr>();
+
+    internal override void OnlyThisAssemblyMayDerive()
+    { }
 }

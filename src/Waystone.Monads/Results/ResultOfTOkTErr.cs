@@ -24,6 +24,8 @@ public closed partial record Result<TOk, TErr>
     internal Result()
     { }
 
+    internal abstract void OnlyThisAssemblyMayDerive();
+
     /// <summary>
     /// Checks whether the result is <see cref="Ok{TOk,TErr}" />.
     /// </summary>

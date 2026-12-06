@@ -90,6 +90,7 @@ public class ClosedHierarchyTests
                 public override ValueTask<Result<T, TErr>> OkOrElseAsync<TErr>(Func<Task<TErr>> errorFactory) => throw new Exception();
             }
             """,
+            DiagnosticResult.CompilerError("CS0534").WithLocation(0),
             DiagnosticResult.CompilerError("CS8867").WithLocation(0),
             DiagnosticResult.CompilerError("CS9041").WithLocation(1));
 
@@ -173,6 +174,7 @@ public class ClosedHierarchyTests
                 public override Option<TErr> GetErr() => Option.None<TErr>();
             }
             """,
+            DiagnosticResult.CompilerError("CS0534").WithLocation(0),
             DiagnosticResult.CompilerError("CS8867").WithLocation(0),
             DiagnosticResult.CompilerError("CS9041").WithLocation(1));
 }

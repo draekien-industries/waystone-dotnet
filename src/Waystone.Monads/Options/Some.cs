@@ -440,4 +440,8 @@ public sealed record Some<T> : Option<T>
     public override ValueTask<Result<T, TErr>> OkOrElseAsync<TErr>(
         Func<Task<TErr>> errorFactory) =>
         new ValueTask<Result<T, TErr>>(Result.Ok<T, TErr>(Value));
+
+
+    internal override void OnlyThisAssemblyMayDerive()
+    { }
 }

@@ -365,4 +365,8 @@ public sealed record None<T> : Option<T>
     public override async ValueTask<Result<T, TErr>> OkOrElseAsync<TErr>(
         Func<Task<TErr>> errorFactory) =>
         Result.Err<T, TErr>(await errorFactory().ConfigureAwait(false));
+
+
+    internal override void OnlyThisAssemblyMayDerive()
+    { }
 }
