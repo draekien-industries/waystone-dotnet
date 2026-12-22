@@ -2,12 +2,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Exceptions;
 using Options;
-#if !DEBUG
-using System.Diagnostics;
-#endif
 
 /// <summary>A <see cref="Result{TOk,TErr}" /> holding a success value.</summary>
 /// <remarks>
@@ -18,6 +16,7 @@ using System.Diagnostics;
 /// </remarks>
 /// <typeparam name="TOk">The ok result value's type</typeparam>
 /// <typeparam name="TErr">The error result value's type</typeparam>
+[DebuggerDisplay("Ok({" + nameof(Value) + "})")]
 #if !DEBUG
 [DebuggerStepThrough]
 #endif

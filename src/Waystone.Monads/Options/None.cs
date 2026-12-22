@@ -2,12 +2,10 @@ namespace Waystone.Monads.Options;
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Exceptions;
 using Results;
-#if !DEBUG
-using System.Diagnostics;
-#endif
 
 /// <summary>An <see cref="Option{T}" /> holding no value.</summary>
 /// <remarks>
@@ -17,6 +15,7 @@ using System.Diagnostics;
 /// rather than constructing one.
 /// </remarks>
 /// <typeparam name="T">The option value's type.</typeparam>
+[DebuggerDisplay("None")]
 #if !DEBUG
 [DebuggerStepThrough]
 #endif
