@@ -2,11 +2,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks;
 using Results;
-#if !DEBUG
-using System.Diagnostics;
-#endif
 
 /// <summary>An <see cref="Option{T}" /> holding a value.</summary>
 /// <remarks>
@@ -19,6 +17,7 @@ using System.Diagnostics;
 /// The type belonging to the value inside the
 /// <see cref="Some{T}" />
 /// </typeparam>
+[DebuggerDisplay("Some({" + nameof(Value) + "})")]
 #if !DEBUG
 [DebuggerStepThrough]
 #endif
